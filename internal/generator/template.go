@@ -7,9 +7,10 @@ import (
 	"text/template"
 )
 
-//go:embed templates
+//go:embed all:templates
 var templateFS embed.FS
 
+// read a template file
 func ReadTemplate(path string) ([]byte, error) {
 	data, err := templateFS.ReadFile(path)
 	if err != nil {
@@ -19,6 +20,7 @@ func ReadTemplate(path string) ([]byte, error) {
 	return data, nil
 }
 
+// listing every templates file
 func ListTemplates(dir string) ([]string, error) {
 	var templates []string
 
